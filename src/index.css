@@ -1,3 +1,42 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Custom responsive utilities */
+@layer utilities {
+  .min-h-screen-mobile {
+    min-height: 100vh;
+  }
+  .min-h-screen-tablet {
+    min-height: 100vh;
+  }
+  .min-h-screen-desktop {
+    min-height: 100vh;
+  }
+}
+
+/* Custom responsive breakpoints */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Responsive design fixes */
+@media (max-width: 768px) {
+  .h-screen {
+    height: auto !important;
+  }
+  .min-h-screen {
+    min-height: auto !important;
+  }
+}
+
+/* Prevent horizontal scrolling */
+html {
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+}

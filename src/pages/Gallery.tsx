@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const parksGallery = [
@@ -11,7 +11,7 @@ const parksGallery = [
     images: [
       { url: "https://images7.alphacoders.com/131/thumb-1920-1315361.jpeg", title: "Dense Forest Landscape" },
       { url: "https://hikerwolf.com/wp-content/uploads/2020/03/CORBETT-NATIONAL-PARK.jpg", title: "Royal Bengal Tiger" },
-      { url: "https://www.adotrip.com/public/images/areas/5c3f19b1dc10c-Jim%20Corbett%20National%20Park%20Sight%20Seeing%20Tour.jpg", title: "Wild Elephants Herd" },
+      { url: "https://www.epiconictravel.com/wp-content/uploads/2020/02/Jim-Corbett-National-Park-Ramnagar-nanital-uttrakhand-epiconic-travel-India.jpg", title: "Wild Elephants Herd" },
       { url: "https://tse3.mm.bing.net/th/id/OIP.2GGLu186qGC3StqF0aA_DAHaE2?rs=1&pid=ImgDetMain&o=7&rm=3", title: "Safari Jeep Adventure" },
       { url: "https://www.rajasthantourplanner.com/images/Jim-Corbett.webp", title: "Spotted Deer" },
       { url: "https://travelmelodies.com/wp-content/uploads/2020/11/travel-melodies-ramganga-river-corbett-tiger-reserve-ramnagar-uttarakhand.jpg", title: "Ramganga River View" }
@@ -247,8 +247,10 @@ const Gallery: React.FC = () => {
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: index * 0.1 }}
-                  className="group relative overflow-hidden rounded-2xl shadow-2xl cursor-pointer"
+                  className="group relative overflow-hidden rounded-2xl shadow-2xl cursor-pointer active:scale-[0.97] transition-transform duration-150"
                   onClick={() => setSelectedImage(index)}
+                  onTouchStart={(e) => e.currentTarget.classList.add('scale-[0.98]')}
+                  onTouchEnd={(e) => e.currentTarget.classList.remove('scale-[0.98]')}
                 >
                   <div className="aspect-[4/3] overflow-hidden">
                     <img

@@ -7,14 +7,16 @@ import Home from './pages/Home';
 import About from './pages/About';
 import Booking from './pages/Booking';
 import Gallery from './pages/Gallery';
-import Contact from './pages/Contact';
 import Parks from './pages/Parks';
 import Activities from './pages/Activities';
+import Contact from './pages/Contact';
+import ScrollToTop from './components/ScrollToTop';
 
 function App() {
   return (
     <Router>
       <div className="min-h-screen bg-gray-50">
+        <ScrollToTop />
         <Navbar />
         <main className="min-h-screen pt-16">
           <Routes>

@@ -11,6 +11,18 @@ const Home = () => {
 
   const sectionRefs = useRef<{ [key: string]: HTMLDivElement | null }>({});
 
+  // Responsive utilities
+  const isMobile = () => window.innerWidth <= 768;
+  const isTablet = () => window.innerWidth > 768 && window.innerWidth <= 1024;
+
+  useEffect(() => {
+    const handleResize = () => {
+      // Handle responsive behavior
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   useEffect(() => {
     const timer = setTimeout(() => setShowElements(true), 500);
     return () => clearTimeout(timer);
@@ -65,11 +77,11 @@ const Home = () => {
     { title: 'Jungle Camping 🏕️', desc: 'Sleep under the stars, surrounded by nature. Bonfire, stories, and the raw beauty of the wild.', gradient: 'from-amber-600 to-red-600' },
   ];
 
-  return (
+return (
     <div className="w-full">
 
       {/* ===================== HERO SECTION ===================== */}
-      <div className="relative w-full h-screen overflow-hidden bg-black">
+      <div className="relative w-full min-h-screen-mobile overflow-hidden bg-black">
         {/* VIDEO BACKGROUND */}
         <video
           autoPlay
@@ -78,7 +90,7 @@ const Home = () => {
           playsInline
           preload="auto"
           className="absolute top-0 left-0 w-full h-full object-cover z-0"
-          style={{ minWidth: '100%', minHeight: '100%' }}
+          style={{ minWidth: '100%', minHeight: '100%', maxHeight: '100vh' }}
         >
           <source src="/videos/jungle1.mp4" type="video/mp4" />
         </video>
@@ -87,7 +99,7 @@ const Home = () => {
         <div className="absolute inset-0 bg-black/30"></div>
 
         {/* CONTENT */}
-        <div className="relative z-10 flex items-center justify-center h-screen text-center text-white px-4">
+        <div className="relative z-10 flex items-center justify-center min-h-screen-mobile text-center text-white px-4">
           <div>
             <h1
               onClick={() => setTitleClicked(!titleClicked)}
@@ -137,9 +149,9 @@ const Home = () => {
       <div
         id="stats"
         ref={(el) => { sectionRefs.current['stats'] = el; }}
-        className="relative bg-gradient-to-r from-green-900 via-emerald-900 to-green-900 py-16 md:py-20"
+        className="relative bg-gradient-to-r from-green-900 via-emerald-900 to-green-900 py-8 md:py-12"
       >
-        <div className="max-w-6xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
           {stats.map((stat, i) => (
             <div
               key={i}
@@ -162,11 +174,11 @@ const Home = () => {
       <div
         id="wildlife"
         ref={(el) => { sectionRefs.current['wildlife'] = el; }}
-        className="bg-gradient-to-b from-gray-950 via-gray-900 to-gray-950 py-20 md:py-28 px-4"
+        className="bg-gradient-to-b from-gray-950 via-gray-900 to-gray-950 py-12 md:py-16 px-4"
       >
         <div className="max-w-6xl mx-auto">
           <h2
-            className={`text-3xl md:text-5xl font-bold text-center mb-4 transition-all duration-1000
+            className={`text-2xl md:text-4xl font-bold text-center mb-4 transition-all duration-1000
               ${isVisible('wildlife') ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}
             `}
           >
@@ -174,13 +186,10 @@ const Home = () => {
               Meet Our Wildlife
             </span> 🦁
           </h2>
-          <p className={`text-center text-gray-400 mb-12 text-lg md:text-xl transition-all duration-1000 delay-200
-            ${isVisible('wildlife') ? 'opacity-100' : 'opacity-0'}
-          `}>
-            Discover the incredible creatures that call our jungle home
+          <p className={`text-center text-gray-400 mb-8 text-sm md:text-base transition-all duration-1000`}>
           </p>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {animals.map((animal, i) => (
               <div
                 key={i}
